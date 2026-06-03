@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Login - Controle de gastos</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="index.js"></script>
+        <script src="validations.js"></script>
+        <link rel="stylesheet" href="global.css">
+        <script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-app-compat.js"></script>
+         <script src="https://www.gstatic.com/firebasejs/12.14.0/firebase-auth-compat.js"></script>
+        <script>
+            const firebaseConfig = {
+                apiKey: "AIzaSyCfLCI4Z1U3qml1rnopDZfrlOS9uX2siso",
+                authDomain: "controle-de-gastoslfm.firebaseapp.com",
+                projectId: "controle-de-gastoslfm",
+                storageBucket: "controle-de-gastoslfm.firebasestorage.app",
+                messagingSenderId: "120151607449",
+                appId: "1:120151607449:web:00f32b7679371043c41008",
+                measurementId: "G-7ZHCPBXMD0"
+            };
+            firebase.initializeApp(firebaseConfig);
+
+            firebase.auth().signInWithEmailAndPassword("leonardofmelchior@email.com", "leo123")
+            .then(response => {
+                console.log("succes", response);
+
+            }).catch(error => {
+                console.log("error", error)
+            })
+           
+        </script>
+    </head>
+    <body>
+        <form>
+            <div class="form-field">
+                <div><label>Email</label></div>
+                <input type="email" name="email" id="email" onchange="onChangeEmail()" placeholder="seu@email.com" />
+                <div class="error" id="email-required-error">Email é obrigatorio</div>
+                <div class="error" id="email-invalid-error">Email é invalido</div>
+            </div>
+            <div class="form-field">
+                <div><label>Senha</label></div>
+                <input type="password" name="password" id="password" onchange="onChangePassword()" placeholder="senha"  />
+                <div class="error" id="password-required-error">Senha é obrigatória</div> 
+            </div>
+            <div>
+                <button type="button" class="clear" id="recover-password-button" disabled>Recuperar senha</button>
+            </div>
+            <div>
+                <button type="button" class="solid" id="login-button" disabled="true" onclick="login()">Entrar</button>
+            </div>
+            <div>
+                <button type="button" class="outline" onclick="register()">Registrar</button>
+            </div>
+        </form>
+    </body>
+</html>
+
